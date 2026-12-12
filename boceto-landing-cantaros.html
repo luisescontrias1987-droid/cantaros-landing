@@ -572,6 +572,87 @@
   .pe-drop.drag{background:rgba(232,182,76,.16);border-color:var(--gold)}
   .pe-drop p{margin:0 0 12px;color:var(--ink-soft);font-size:.9rem}
   .pe-formats{font-size:.78rem !important;margin:12px 0 0 !important}
+  /* Botón de subida premium del editor (estilo Upload Button):
+     listo → procesando con progreso → listo con confirmación.
+     Degradado en los colores de Cántaros y blanco táctil grande
+     pensado para usarse con el dedo en tablet. */
+  .pe-upload{--pe-progress:0%;position:relative;isolation:isolate;overflow:hidden;
+    width:100%;max-width:540px;margin:4px auto 0;min-height:68px;border:0;border-radius:999px;
+    padding:10px 24px 10px 12px;display:flex;align-items:center;gap:14px;text-align:left;
+    cursor:pointer;color:#2a1802;font-family:var(--font-body);
+    background:linear-gradient(115deg,var(--terra) 0%,var(--gold) 42%,#f7d98a 68%,var(--gold-deep) 100%);
+    background-size:210% 100%;background-position:0% 50%;
+    box-shadow:0 16px 36px rgba(210,96,58,.34),0 4px 12px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(122,72,8,.35);
+    transition:transform .18s cubic-bezier(.22,.9,.28,1),box-shadow .25s ease,
+      background-position .6s ease,filter .25s ease;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .pe-upload::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+    transform:translateX(-130%);animation:pe-shine 5.2s ease-in-out infinite}
+  @keyframes pe-shine{0%,58%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+  .pe-upload-fill{position:absolute;inset:0 auto 0 0;z-index:0;width:var(--pe-progress);
+    background:linear-gradient(90deg,#b34a26,var(--terra) 45%,var(--gold-deep) 100%);
+    transition:width .22s ease;opacity:0}
+  .pe-upload-fill::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 10px,transparent 10px 22px);
+    animation:pe-stripes .7s linear infinite}
+  @keyframes pe-stripes{to{background-position:26px 0}}
+  .pe-upload-ic{position:relative;z-index:2;flex:none;width:48px;height:48px;border-radius:50%;
+    background:rgba(36,23,3,.9);color:var(--gold);display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(36,23,3,.35);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s ease,color .25s ease}
+  .pe-upload-ic svg{width:25px;height:25px;display:none}
+  .pe-upload[data-state="ready"] .ic-up,
+  .pe-upload[data-state="busy"] .ic-spin,
+  .pe-upload[data-state="done"] .ic-check,
+  .pe-upload[data-state="error"] .ic-alert{display:block}
+  .pe-upload .ic-spin{animation:pe-spin .8s linear infinite}
+  @keyframes pe-spin{to{transform:rotate(360deg)}}
+  .pe-upload .ic-check path{stroke-dasharray:26;stroke-dashoffset:0}
+  .pe-upload[data-state="done"] .ic-check path{animation:pe-check .45s .08s cubic-bezier(.22,.9,.28,1) both}
+  @keyframes pe-check{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+  .pe-upload-txt{position:relative;z-index:2;flex:1;min-width:0}
+  .pe-upload-txt b{display:block;font-size:1.06rem;font-weight:800;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pe-upload-txt small{display:block;font-size:.84rem;font-weight:600;opacity:.78;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pe-upload-pct{position:relative;z-index:2;flex:none;min-width:3.2ch;text-align:right;
+    font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums;opacity:0;
+    transition:opacity .2s ease}
+  .pe-upload[data-state="busy"]{background:linear-gradient(115deg,#3a2410,#2a1808);
+    color:#f6ecda;cursor:progress}
+  .pe-upload[data-state="busy"] .pe-upload-fill{opacity:1}
+  .pe-upload[data-state="busy"] .pe-upload-txt{text-shadow:0 1px 7px rgba(36,23,3,.55)}
+  .pe-upload[data-state="busy"] .pe-upload-pct{opacity:1}
+  .pe-upload[data-state="busy"]::after{animation:none;transform:translateX(-130%)}
+  .pe-upload[data-state="done"]{background:linear-gradient(115deg,#1f8a4c,#35c26e 55%,#8fe3ae);
+    color:#062b16;box-shadow:0 16px 36px rgba(53,194,110,.32),0 4px 12px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.55)}
+  .pe-upload[data-state="done"] .pe-upload-ic{background:#062b16;color:#8fe3ae;transform:scale(1.08)}
+  .pe-upload[data-state="done"] .pe-upload-pct{opacity:1}
+  .pe-upload[data-state="error"]{background:linear-gradient(115deg,#a93218,var(--terra) 60%,#e8845f);
+    color:#fff7ed;animation:pin-shake .42s ease}
+  .pe-upload[data-state="error"] .pe-upload-ic{background:rgba(61,15,4,.9);color:#ffb59d}
+  .pe-upload[disabled]{cursor:default}
+  .pe-upload:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .pe-drop.drag .pe-upload{transform:scale(1.035);filter:brightness(1.07);
+    box-shadow:0 20px 44px rgba(232,182,76,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+  @media(hover:hover){
+    .pe-upload[data-state="ready"]:hover{transform:translateY(-2px);background-position:90% 50%;
+      box-shadow:0 20px 44px rgba(210,96,58,.44),0 6px 14px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(122,72,8,.35)}
+    .pe-upload[data-state="ready"]:hover .ic-up{animation:pe-bob .65s ease-in-out infinite alternate}
+  }
+  @keyframes pe-bob{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+  .pe-upload[data-state="ready"]:active{transform:scale(.965);filter:brightness(1.06)}
+  .pe-upload[data-state="ready"]:active .pe-upload-ic{transform:scale(.9)}
+  @media(min-width:700px){
+    .pe-upload{min-height:74px;padding:12px 28px 12px 14px}
+    .pe-upload-ic{width:52px;height:52px}
+    .pe-upload-txt b{font-size:1.14rem}
+    .pe-upload-txt small{font-size:.9rem}
+  }
   .pe-analysis{background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;
     padding:15px 17px;margin-top:16px}
   .pe-analysis h4{margin:0 0 6px;font-size:.98rem}
@@ -1229,7 +1310,20 @@ grant execute on function public.registrar_visita_codigo(text, text)
     <div class="pe-drop" id="peDrop" style="margin-top:16px">
       <p><b style="color:var(--ink)">Elige la foto desde tu almacenamiento</b><br />
       Tu teléfono o tablet te pedirá permiso para abrir tus fotos o archivos. También puedes arrastrar la imagen aquí.</p>
-      <label class="btn btn-gold" for="peFile">📁 Abrir mi almacenamiento</label>
+      <button class="pe-upload" type="button" id="peUploadBtn" data-state="ready" aria-busy="false">
+        <span class="pe-upload-fill" aria-hidden="true"></span>
+        <span class="pe-upload-ic" aria-hidden="true">
+          <svg class="ic-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="m6.5 10.5 5.5-5.5 5.5 5.5"/><path d="M4 19.5h16"/></svg>
+          <svg class="ic-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+          <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          <svg class="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v9"/><path d="M12 18.6v.1"/></svg>
+        </span>
+        <span class="pe-upload-txt" aria-live="polite">
+          <b id="peUploadTitle">Abrir mi almacenamiento</b>
+          <small id="peUploadSub">Elige la foto del platillo</small>
+        </span>
+        <span class="pe-upload-pct" id="peUploadPct" aria-hidden="true"></span>
+      </button>
       <input id="peFile" type="file" hidden
         accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif,.tif,.tiff" />
       <p class="pe-formats">Puedes elegir JPG, PNG, WebP, GIF, BMP o AVIF. HEIC/HEIF y TIFF también se pueden seleccionar, pero solo se abren si este dispositivo sabe decodificarlos (HEIC suele funcionar en iPhone/iPad); si no puede, te avisamos para convertirla a JPG.</p>
@@ -3233,6 +3327,72 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 
+  /* Botón de subida animado: refleja el estado real de la lectura y
+     decodificación local de la foto (no se sube a ningún servidor).
+     El progreso avanza mientras el dispositivo procesa y se completa
+     solo cuando la foto ya quedó cargada en el editor. */
+  var peUploadTimer = null, peUploadResetTimer = null;
+  var peUploadProgress = 0, peUploadStartedAt = 0;
+  var peReducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function peUploadSet(state, title, sub, pct){
+    var btn = $("peUploadBtn");
+    btn.setAttribute("data-state", state);
+    btn.setAttribute("aria-busy", state === "busy" ? "true" : "false");
+    btn.disabled = state !== "ready";
+    $("peUploadTitle").textContent = title;
+    $("peUploadSub").textContent = sub || "";
+    $("peUploadPct").textContent = pct || "";
+    btn.style.setProperty("--pe-progress",
+      (state === "busy" ? peUploadProgress : state === "done" ? 100 : 0) + "%");
+  }
+  function peUploadClearTimers(){
+    clearInterval(peUploadTimer); peUploadTimer = null;
+    clearTimeout(peUploadResetTimer); peUploadResetTimer = null;
+  }
+  function peUploadReady(){
+    peUploadClearTimers();
+    peUploadProgress = 0;
+    if(pe && pe.src)
+      peUploadSet("ready", "Cambiar foto", "Elige otra desde tu almacenamiento");
+    else
+      peUploadSet("ready", "Abrir mi almacenamiento", "Elige la foto del platillo");
+  }
+  function peUploadBusy(title, sub){
+    peUploadClearTimers();
+    peUploadProgress = peReducedMotion ? 60 : 6;
+    peUploadStartedAt = Date.now();
+    peUploadSet("busy", title, sub, Math.round(peUploadProgress) + "%");
+    if(peReducedMotion) return;
+    peUploadTimer = setInterval(function(){
+      /* Avanza rápido al principio y se frena cerca del final:
+         el 100% llega solo con la confirmación real de carga. */
+      peUploadProgress += Math.max(1, (88 - peUploadProgress) * 0.16);
+      if(peUploadProgress > 88) peUploadProgress = 88;
+      peUploadSet("busy", title, sub, Math.round(peUploadProgress) + "%");
+    }, 110);
+  }
+  function peUploadDone(title, sub){
+    var wait = peReducedMotion ? 0
+      : Math.max(0, 650 - (Date.now() - peUploadStartedAt));
+    clearInterval(peUploadTimer); peUploadTimer = null;
+    clearTimeout(peUploadResetTimer);
+    peUploadResetTimer = setTimeout(function(){
+      peUploadProgress = 100;
+      peUploadSet("done", title, sub, "100%");
+      peUploadResetTimer = setTimeout(peUploadReady, 2600);
+    }, wait);
+  }
+  function peUploadError(title, sub){
+    peUploadClearTimers();
+    peUploadProgress = 0;
+    peUploadSet("error", title, sub, "");
+    peUploadResetTimer = setTimeout(peUploadReady, 2800);
+  }
+  $("peUploadBtn").addEventListener("click", function(){
+    $("peFile").click();
+  });
+
   function openPhotoEditor(){
     pe = peDefaults();
     $("photoTitle").textContent = "Foto · " +
@@ -3245,6 +3405,7 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
     });
     syncPeUI();
     peMsg("");
+    peUploadReady();
     var current = editPhotoData !== undefined ? editPhotoData
       : (editing ? (editing.imgData || editing.img) : null);
     if(current) loadPeSource(current, "Foto actual del platillo");
@@ -3264,13 +3425,16 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   }
   function loadPeSource(url, name){
     peMsg("Cargando la foto…");
+    peUploadBusy("Cargando la foto…", name || "Un momento");
     var img = new Image();
     img.onload = function(){
       peMsg("");
       setPeSource(img, img.naturalWidth, img.naturalHeight, name);
+      peUploadDone("Foto cargada", "Puedes cambiarla o ajustar esta");
     };
     img.onerror = function(){
       peMsg("No pudimos abrir esa imagen en este navegador. Prueba con JPG o PNG.", "err");
+      peUploadError("No pudimos abrirla", "Prueba con JPG o PNG");
       renderPe();
     };
     img.src = url;
@@ -3281,13 +3445,16 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
       /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(file.name || "");
     if(!okType){
       peMsg("Ese archivo no es una imagen conocida. Elige JPG, PNG, WebP, GIF, BMP, AVIF o HEIC.", "err");
+      peUploadError("Ese archivo no es una foto", "Elige JPG, PNG, WebP o HEIC");
       return;
     }
     if(file.size > 30 * 1024 * 1024){
       peMsg("La foto pesa más de 30 MB. Elige una más ligera, por favor.", "err");
+      peUploadError("La foto pesa demasiado", "Elige una de menos de 30 MB");
       return;
     }
     peMsg("Abriendo «" + file.name + "» desde tu almacenamiento…");
+    peUploadBusy("Procesando tu foto…", file.name);
     function viaImage(){
       var url = URL.createObjectURL(file);
       var img = new Image();
@@ -3295,11 +3462,13 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
         peMsg(/\.gif$/i.test(file.name)
           ? "GIF recibido: se usará su primer cuadro como foto del platillo." : "", "ok");
         setPeSource(img, img.naturalWidth, img.naturalHeight, file.name);
+        peUploadDone("¡Foto lista!", "Ajusta encuadre, ángulo y luz");
       };
       img.onerror = function(){
         URL.revokeObjectURL(url);
         peMsg("Este navegador no pudo decodificar «" + file.name +
           "» (pasa con algunos HEIC/TIFF fuera de iPhone). Conviértela a JPG o PNG y vuelve a elegirla.", "err");
+        peUploadError("No pudimos abrirla", "Conviértela a JPG o PNG e inténtalo otra vez");
       };
       img.src = url;
     }
@@ -3309,6 +3478,7 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
           peMsg(/\.gif$/i.test(file.name)
             ? "GIF recibido: se usará su primer cuadro como foto del platillo." : "", "ok");
           setPeSource(bmp, bmp.width, bmp.height, file.name);
+          peUploadDone("¡Foto lista!", "Ajusta encuadre, ángulo y luz");
         })
         .catch(viaImage);
     }else viaImage();
