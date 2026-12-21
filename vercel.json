@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/","destination":"/boceto-landing-cantaros.html"}]}
+{"headers":[{"headers":[{"key":"Cache-Control","value":"no-cache, no-store, must-revalidate"}],"source":"/(.*)"}],"rewrites":[{"destination":"/boceto-landing-cantaros.html","source":"/"}]}
