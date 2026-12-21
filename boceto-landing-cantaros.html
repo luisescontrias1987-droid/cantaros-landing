@@ -7,7 +7,7 @@
 <!-- Versión publicada: SUBIRLA en cada despliegue (fecha + consecutivo).
      La página compara esta versión contra la del servidor sin usar
      caché y se recarga sola si quedó una versión vieja en el navegador. -->
-<meta name="app-version" content="2026-12-20.2" />
+<meta name="app-version" content="2026-12-21.1" />
 <link rel="icon" href="data:," />
 <title>Cántaros, Cazos y Cantares — Carnitas y Cantaritos de la Gómez</title>
 <meta name="description" content="Carnitas artesanales, chicharrón de cachete y cantaritos de barro en Ciudad Juárez. Menú digital, reservaciones y sellos por visita. Calle Sol #840 Oriente, Col. El Pensamiento." />
@@ -531,6 +531,27 @@
   }
   @media(min-width:1150px){
     #dishList{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* Categorías del menú digital en laptop: las 13 chips no caben en
+     una sola fila y la barra de desplazamiento estaba oculta, así que
+     las últimas categorías quedaban fuera de vista sin forma evidente
+     de llegar a ellas con el mouse. Desde 900px se acomodan en dos
+     filas completas y visibles (sin desplegable: todo sigue a un
+     toque), con chips un poco más compactas para que la barra fija
+     no coma demasiada pantalla. En ventanas más angostas con mouse
+     la fila sigue desplazándose, pero con la barra visible. */
+  @media(min-width:900px){
+    .menu-tools{padding:12px 0}
+    .cat-chips{flex-wrap:wrap;overflow:visible;gap:7px;padding:10px 0 0}
+    .cat-chip{padding:8px 15px;font-size:.9rem;min-height:40px}
+  }
+  @media(max-width:899px) and (hover:hover) and (pointer:fine){
+    .cat-chips{scrollbar-width:thin;
+      scrollbar-color:rgba(232,182,76,.55) rgba(232,182,76,.12);padding-bottom:8px}
+    .cat-chips::-webkit-scrollbar{display:block;height:6px}
+    .cat-chips::-webkit-scrollbar-thumb{background:rgba(232,182,76,.55);border-radius:99px}
+    .cat-chips::-webkit-scrollbar-track{background:rgba(232,182,76,.12);border-radius:99px}
   }
 
   /* ---------- Login Admin / PIN ---------- */
@@ -3374,8 +3395,12 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
     renderMenu(true);
     listView.scrollTop = 0;
     var chip = catChips.querySelector('[data-cat="' + id + '"]');
-    if(chip) chip.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth",
-      block:"nearest", inline:"center"});
+    /* Solo desplazar la fila cuando de verdad se desplaza (móvil o
+       ventana angosta); en laptop las categorías van en dos filas
+       visibles y scrollIntoView movería la lista sin necesidad. */
+    if(chip && catChips.scrollWidth > catChips.clientWidth + 4)
+      chip.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth",
+        block:"nearest", inline:"center"});
   }
 
   function renderCatChips(){
