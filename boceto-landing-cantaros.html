@@ -7,7 +7,7 @@
 <!-- Versión publicada: SUBIRLA en cada despliegue (fecha + consecutivo).
      La página compara esta versión contra la del servidor sin usar
      caché y se recarga sola si quedó una versión vieja en el navegador. -->
-<meta name="app-version" content="2027-01-01.1" />
+<meta name="app-version" content="2027-01-01.2" />
 <link rel="icon" href="data:," />
 <title>Cántaros, Cazos y Cantares — Carnitas y Cantaritos de la Gómez</title>
 <meta name="description" content="Carnitas artesanales, chicharrón de cachete y cantaritos de barro en Ciudad Juárez. Menú digital, reservaciones y sellos por visita. Calle Sol #840 Oriente, Col. El Pensamiento." />
@@ -3744,8 +3744,9 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
     tiles.forEach(function(t){
       var b = document.createElement("button");
       b.type = "button"; b.className = "quick-tile";
+      var tileSrc = t.img ? ((window.__FOTOS || {})[t.img] || t.img) : null;
       b.innerHTML = (t.img
-        ? '<img src="' + t.img + '" alt="' + esc(t.alt) + '" loading="lazy" />'
+        ? '<img src="' + tileSrc + '" alt="' + esc(t.alt) + '" loading="lazy" />'
         : '<span class="qt-ph ' + t.phCls + '" aria-hidden="true">' + t.ph + "</span>") +
         "<span><b>" + esc(t.title) + "</b><small>" + t.sub() + "</small></span>";
       b.addEventListener("click", function(){ markPicked(b); goCat(t.cat); });
