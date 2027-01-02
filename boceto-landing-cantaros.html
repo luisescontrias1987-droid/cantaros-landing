@@ -7,13 +7,14 @@
 <!-- Versión publicada: SUBIRLA en cada despliegue (fecha + consecutivo).
      La página compara esta versión contra la del servidor sin usar
      caché y se recarga sola si quedó una versión vieja en el navegador. -->
-<meta name="app-version" content="2027-01-01.4" />
+<meta name="app-version" content="2027-01-02.1" />
 <link rel="icon" href="data:," />
 <title>Cántaros, Cazos y Cantares — Carnitas y Cantaritos de la Gómez</title>
 <meta name="description" content="Carnitas artesanales, chicharrón de cachete y cantaritos de barro en Ciudad Juárez. Menú digital, reservaciones y sellos por visita. Calle Sol #840 Oriente, Col. El Pensamiento." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="fotos-entrada.js?v=2027-01-02.1"></script>
 <style>
   :root{
     --bg:#161009;
@@ -1287,7 +1288,7 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="inicio">
-  <img class="hero-img" src="img/d7597c6604.jpg" alt="Charola mixta de Cántaros con chicharrón parado, carnitas, papas y salsas" />
+  <img class="hero-img" fetchpriority="high" decoding="async" src="img/d7597c6604.jpg" alt="Charola mixta de Cántaros con chicharrón parado, carnitas, papas y salsas" />
   <div class="hero-inner">
     <img class="hero-logo" src="img/201c0be79d.png" alt="Logo de Cántaros, Cazos y Cantares" />
     <h1>
@@ -1465,6 +1466,9 @@
     <p style="margin-top:22px"><button class="btn btn-gold" type="button" data-open-menu>Ver el menú digital</button></p>
   </div>
 </section>
+<script>(function(){var F=window.__FOTOS||{},T={"costillas-navidad":"img/26ad5f1876.jpg","perrona":"img/14eccf94e0.jpg","birria":"img/bff444a680.jpg"};
+document.querySelectorAll('img[src^="img/"]').forEach(function(im){var k=im.getAttribute('src');if(F[k])im.src=F[k];});
+document.querySelectorAll('[data-top3]').forEach(function(im){var k=T[im.getAttribute('data-top3')];if(k&&F[k])im.src=F[k];});})();</script>
 
 <!-- ============ EVENTOS ============ -->
 <section id="eventos">
@@ -1592,7 +1596,7 @@
   <div class="menu-scroll" id="welcomeView" hidden>
     <div class="flow-view">
       <div class="wait-hero">
-        <img src="img/d7597c6604.jpg" alt="Charola de carnitas y chicharrón de Cántaros, lista para llevar" />
+        <img loading="lazy" decoding="async" src="img/d7597c6604.jpg" alt="Charola de carnitas y chicharrón de Cántaros, lista para llevar" />
         <div class="wait-hero-shade" aria-hidden="true"></div>
         <div class="wait-hero-body">
           <span class="wait-fav">Tu bebida sin alcohol va por la casa</span>
@@ -2302,9 +2306,8 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
 </div>
 
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastAction" hidden>Deshacer</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
-<script src="fotos-1.js"></script><script src="fotos-2.js"></script><script src="fotos-3.js"></script>
 <script>
 (function(){
   "use strict";
@@ -3334,12 +3337,31 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   dishes.forEach(function(d){ d.off = false; d.imgData = null; });
   /* Copia del menú original de la carta, para poder restablecerlo */
   var ORIGINAL_DISHES = JSON.parse(JSON.stringify(dishes));
-  (function(){var F=window.__FOTOS||{};
+  function applyFotos(){var F=window.__FOTOS||{};
     dishes.forEach(function(d){if(d.img&&F[d.img])d.img=F[d.img];});
     ORIGINAL_DISHES.forEach(function(d){if(d.img&&F[d.img])d.img=F[d.img];});
     window.__TOP3={}; dishes.forEach(function(d){window.__TOP3[d.id]=d.img;});
     document.querySelectorAll('img[src^="img/"]').forEach(function(im){var s=im.getAttribute('src');if(F[s])im.src=F[s];});
-  })();
+  }
+  applyFotos();
+  /* Fotos del menú (fotos-1/2/3.js): NO cargan en la entrada.
+     Se piden al primer intento de abrir el menú y al abrirlo;
+     al llegar se aplican y se re-renderiza la lista. */
+  var fotosMenuPromise=null;
+  function loadFotosMenu(){
+    if(fotosMenuPromise) return fotosMenuPromise;
+    fotosMenuPromise=Promise.all(["fotos-1.js","fotos-2.js","fotos-3.js"].map(function(src){
+      return new Promise(function(res){
+        var sc=document.createElement("script");
+        sc.src=src+"?v=2027-01-02.1"; sc.onload=res; sc.onerror=res;
+        document.head.appendChild(sc);
+      });
+    })).then(function(){
+      applyFotos();
+      if(typeof renderMenu==="function") renderMenu();
+    });
+    return fotosMenuPromise;
+  }
   /* Cambios del Admin guardados en esta tablet/dispositivo.
      OJO con el caché: antes el menú guardado reemplazaba por completo
      al publicado, así que una tablet que ya había visitado la app
@@ -4825,6 +4847,7 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
      natural del overlay es visible y tocable; si algo interrumpe la
      animación, el menú sigue ahí. */
   function openMenu(){
+    loadFotosMenu();
     menuLoadToken++;
     if(overlay.getAnimations)
       overlay.getAnimations().forEach(function(a){ a.cancel(); });
@@ -4845,6 +4868,9 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   }
   document.querySelectorAll("[data-open-menu]").forEach(function(b){
     b.addEventListener("click", function(){ openMenu(); });
+    b.addEventListener("pointerdown", loadFotosMenu, {once:true});
+    b.addEventListener("mouseenter", loadFotosMenu, {once:true});
+    b.addEventListener("focus", loadFotosMenu, {once:true});
   });
   $("menuClose").addEventListener("click", closeMenu);
 
@@ -6748,7 +6774,7 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
 </script>
 
 <script>
-/* Top 3 fotos + Atrapa el cantarito con foto real del Litrero (v2027-01-01.4) */
+/* Top 3 fotos + Atrapa el cantarito con foto real del Litrero (v2027-01-02.1) */
 (function(){
   try{
     document.querySelectorAll('[data-top3]').forEach(function(img){
