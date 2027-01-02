@@ -7,10 +7,10 @@
 <!-- Versión publicada: SUBIRLA en cada despliegue (fecha + consecutivo).
      La página compara esta versión contra la del servidor sin usar
      caché y se recarga sola si quedó una versión vieja en el navegador. -->
-<meta name="app-version" content="2027-01-01.4" />
+<meta name="app-version" content="2027-01-01.5" />
 <link rel="icon" href="data:," />
 <title>Cántaros, Cazos y Cantares — Carnitas y Cantaritos de la Gómez</title>
-<meta name="description" content="Carnitas artesanales, chicharrón de cachete y cantaritos de barro en Ciudad Juárez. Menú digital, reservaciones y sellos por visita. Calle Sol #840 Oriente, Col. El Pensamiento." />
+<meta name="description" content="Carnitas artesanales, chicharrón de cachete y cantaritos de barro en Ciudad Juárez. Menú digital, pedidos para recoger, reservaciones, eventos y juego. Calle Sol #840 Oriente, Col. El Pensamiento. Jueves a lunes, 12:00 a 23:00 h." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1266,6 +1266,42 @@
     footer .wrap{max-width:760px}
   }
   @media(min-width:1600px){.wrap,.topbar-in,.hero-inner{width:min(1280px,100% - 80px)}}
+
+  /* ---------- Fase 1 webpage profesional (v2027-01-01.5) ---------- */
+  section[id],header[id]{scroll-margin-top:72px}
+  .topnav{display:none;align-items:center;gap:4px;margin-left:10px}
+  .topnav a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--ink-soft);
+    padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .topnav a:hover{color:var(--ink);background:rgba(232,182,76,.10)}
+  @media(min-width:980px){.topnav{display:flex}}
+  .hero-ctas .btn{min-height:52px}
+  @media(max-width:640px){
+    .hero-ctas{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .hero-ctas .btn{padding:13px 10px;font-size:.94rem;text-align:center}
+  }
+  .event-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative;z-index:1}
+  .event-actions .btn{padding:11px 18px;font-size:.92rem;min-height:48px}
+  .events-empty{background:var(--panel);border:1px dashed rgba(232,182,76,.45);
+    border-radius:var(--radius);padding:26px;text-align:center;color:var(--ink-soft)}
+  .events-empty p{margin:0 0 16px}
+  .contact-grid{display:grid;gap:16px}
+  @media(min-width:860px){.contact-grid{grid-template-columns:1fr 1.25fr;align-items:stretch}}
+  .contact-card{background:var(--panel);border:1px solid var(--panel-line);
+    border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px}
+  .contact-row{display:flex;flex-direction:column;gap:2px}
+  .contact-row small{color:var(--gold);font-weight:800;letter-spacing:.06em;font-size:.74rem;text-transform:uppercase}
+  .contact-row b{font-size:1.05rem;line-height:1.4}
+  .contact-row span{color:var(--ink-soft);font-size:.94rem}
+  .contact-row a{color:var(--ink);text-decoration:none}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+  .contact-actions .btn{padding:12px 18px;font-size:.94rem;min-height:50px}
+  .map-frame{border:1px solid var(--panel-line);border-radius:var(--radius);overflow:hidden;
+    min-height:320px;background:var(--bg-2)}
+  .map-frame iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:16px 0 6px}
+  .footer-nav a{color:var(--ink-soft);text-decoration:none;font-weight:700;font-size:.9rem;
+    padding:8px 4px;min-height:44px;display:inline-flex;align-items:center}
+  .footer-nav a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -1277,8 +1313,15 @@
       <img src="img/201c0be79d.png" alt="" />
       <span>Cántaros, Cazos y Cantares</span>
     </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#top3">Top 3</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#atrapa">Juego</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#reservas" data-track="click_reservar">Reservar</a>
+    </nav>
     <div class="spacer"></div>
-    <button class="menu-notch" type="button" data-open-menu>
+    <button class="menu-notch" type="button" data-open-menu data-track="click_menu">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2zm0 5h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2zm0 5h16a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2zm0 5h10a1 1 0 1 0 0-2H4a1 1 0 1 0 0 2z"/></svg>
       Menú
     </button>
@@ -1296,12 +1339,15 @@
     </h1>
     <p>Carnitas artesanales, chicharrón de cachete y cantaritos de barro, como se ha hecho siempre en Carnitas La Gómez. Ahora en Cántaros, Cazos y Cantares.</p>
     <div class="hero-ctas">
-      <button class="btn btn-gold" type="button" data-open-menu>Ver el menú digital</button>
-      <a class="btn btn-ghost" href="#reservas">Reservar mesa</a>
+      <a class="btn btn-gold" href="#reservas" data-track="click_reservar">Reservar mesa</a>
+      <button class="btn btn-ghost" type="button" data-open-menu data-track="click_menu">Ver el menú</button>
+      <button class="btn btn-ghost" type="button" data-open-recoger data-track="click_para_recoger">Pedir para recoger</button>
+      <a class="btn btn-wa" href="https://wa.me/526561295849?text=Hola%2C%20quiero%20informes%20de%20C%C3%A1ntaros" target="_blank" rel="noopener" data-track="click_whatsapp">WhatsApp</a>
     </div>
     <div class="hero-meta">
-      <span><b>Calle Sol #840 Ote.</b> · Col. El Pensamiento</span>
-      <span><b>Jue–Lun</b> · 12:00 a 23:00 h</span>
+      <span><b>Calle Sol #840 Ote.</b> · Col. El Pensamiento, Ciudad Juárez</span>
+      <span><b>Jueves a lunes</b> · 12:00 a 23:00 h</span>
+      <span><b>WhatsApp</b> · 656 129 5849</span>
     </div>
   </div>
 </header>
@@ -1462,28 +1508,22 @@
       <article class="top3-card rv rv-d1"><img data-top3="perrona" alt="Charola Perrona" /><div class="top3-body"><span class="top3-rank">#2 · PARA LA MESA</span><h3>Charola Perrona</h3><p>Arrachera, costilla, pork belly, salchicha para asar, papas, torta Gómez y guacamole. Para 3–4 personas.</p><span class="top3-price">$949</span></div></article>
       <article class="top3-card rv rv-d2"><img data-top3="birria" alt="Birria Estilo Jalisco" /><div class="top3-body"><span class="top3-rank">#3 · CLÁSICO</span><h3>Birria Estilo Jalisco</h3><p>Birria de res estilo Jalisco, caldosa y con todo el sabor de la casa.</p><span class="top3-price">$270</span></div></article>
     </div>
-    <p style="margin-top:22px"><button class="btn btn-gold" type="button" data-open-menu>Ver el menú digital</button></p>
+    <p style="margin-top:22px"><button class="btn btn-gold" type="button" data-open-menu data-track="click_menu">Ver el menú digital</button> <button class="btn btn-line" type="button" data-open-recoger data-track="click_para_recoger">Pedir para recoger</button></p>
   </div>
 </section>
 
 <!-- ============ EVENTOS ============ -->
+<!-- Cartelera: se edita en UN solo lugar, el arreglo EVENTOS_CANTAROS
+     del script "Fase 1" al final de esta página. Los eventos cuya
+     fecha ya pasó se ocultan solos. -->
 <section id="eventos">
   <div class="wrap">
-    <h2 class="rv">Este fin, <span class="gold">música en vivo</span></h2>
-    <p class="sec-sub rv rv-d1">Arrancamos el 2027 cantando. Reserva tu mesa por WhatsApp, las mesas vuelan.</p>
-    <div class="events">
-      <article class="event rv">
-        <div class="day">SÁBADO 2 DE ENERO</div>
-        <h3>Bienvenida al 2027</h3>
-        <p>Incomparable Sonora, KD-TES de Linares y 4 Destinos. Ingreso gratis.</p>
-        <span class="tag">Ingreso gratis</span>
-      </article>
-      <article class="event rv rv-d1">
-        <div class="day">DOMINGO 3 DE ENERO · 6:00 PM</div>
-        <h3>Lupita Flores y José Alfredo “El Yaqui”</h3>
-        <p>Lupita Flores “La Flor de Jalisco” y José Alfredo “El Yaqui” en vivo para cerrar el fin.</p>
-        <span class="tag">Música en vivo · 6:00 PM</span>
-      </article>
+    <h2 class="rv">Eventos de la semana, <span class="gold">música en vivo</span></h2>
+    <p class="sec-sub rv rv-d1">Reserva tu mesa para el día que quieras venir, o mándanos WhatsApp y te la apartamos. Las mesas vuelan.</p>
+    <div class="events" id="eventsGrid"></div>
+    <div class="events-empty" id="eventsEmpty" hidden>
+      <p><b>Pronto anunciamos la próxima cartelera.</b><br />Mientras tanto, reserva tu mesa o pregúntanos por WhatsApp qué se arma este fin.</p>
+      <a class="btn btn-wa" href="https://wa.me/526561295849?text=Hola%2C%20%C2%BFqu%C3%A9%20eventos%20hay%20esta%20semana%20en%20C%C3%A1ntaros%3F" target="_blank" rel="noopener" data-track="click_whatsapp">Preguntar por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1517,6 +1557,43 @@
   </div>
 </section>
 
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <h2 class="rv">Contacto y <span class="gold">cómo llegar</span></h2>
+    <p class="sec-sub rv rv-d1">Estamos en Ciudad Juárez. Reserva, pide para recoger o mándanos WhatsApp y te atendemos directo.</p>
+    <div class="contact-grid">
+      <div class="contact-card rv">
+        <div class="contact-row">
+          <small>Dirección</small>
+          <b>Calle Sol #840 Oriente, Col. El Pensamiento</b>
+          <span>Ciudad Juárez, Chihuahua</span>
+        </div>
+        <div class="contact-row">
+          <small>Horario</small>
+          <b>Jueves a lunes · 12:00 a 23:00 h</b>
+        </div>
+        <div class="contact-row">
+          <small>Teléfono y WhatsApp</small>
+          <b><a href="tel:+526561295849" data-track="click_telefono">656 129 5849</a></b>
+          <span>Reservaciones y pedidos para recoger</span>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="#reservas" data-track="click_reservar">Reservar mesa</a>
+          <button class="btn btn-line" type="button" data-open-recoger data-track="click_para_recoger">Pedir para recoger</button>
+          <a class="btn btn-wa" href="https://wa.me/526561295849?text=Hola%2C%20quiero%20informes%20de%20C%C3%A1ntaros" target="_blank" rel="noopener" data-track="click_whatsapp">WhatsApp</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Sol+%23840+Col.+El+Pensamiento%2C+Ciudad+Ju%C3%A1rez%2C+Chih." target="_blank" rel="noopener" data-track="click_mapa">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map-frame rv rv-d1">
+        <iframe title="Mapa: Calle Sol #840, Col. El Pensamiento, Ciudad Juárez"
+          src="https://www.google.com/maps?q=Calle+Sol+%23840+Col.+El+Pensamiento%2C+Ciudad+Ju%C3%A1rez%2C+Chih.&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -1524,17 +1601,25 @@
     <p><b>Cántaros, Cazos y Cantares</b> · Carnitas La Gómez</p>
     <p>Calle Sol #840 Oriente, Col. El Pensamiento, Ciudad Juárez, Chih.</p>
     <p>Jueves a lunes · 12:00 a 23:00 h · Tel. y WhatsApp 656 129 5849</p>
+    <nav class="footer-nav" aria-label="Secciones del sitio">
+      <a href="#inicio">Inicio</a>
+      <a href="#top3">Top 3</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#atrapa">Juego</a>
+      <a href="#reservas" data-track="click_reservar">Reservar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
 </footer>
 
 <!-- ============ FIXED BOTTOM BAR ============ -->
 <nav class="bottombar" aria-label="Acciones rápidas">
   <div class="bottombar-in">
-    <a class="wa" href="https://wa.me/526561295849?text=Hola%2C%20quiero%20informes%20de%20C%C3%A1ntaros" target="_blank" rel="noopener">
+    <a class="wa" href="https://wa.me/526561295849?text=Hola%2C%20quiero%20informes%20de%20C%C3%A1ntaros" target="_blank" rel="noopener" data-track="click_whatsapp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
       WhatsApp
     </a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Sol+840+Oriente%2C+Col.+El+Pensamiento%2C+Ciudad+Ju%C3%A1rez%2C+Chih." target="_blank" rel="noopener">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Sol+%23840+Col.+El+Pensamiento%2C+Ciudad+Ju%C3%A1rez%2C+Chih." target="_blank" rel="noopener" data-track="click_mapa">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
       Ubicación
     </a>
@@ -4846,6 +4931,15 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   document.querySelectorAll("[data-open-menu]").forEach(function(b){
     b.addEventListener("click", function(){ openMenu(); });
   });
+  /* Fase 1: "Pedir para recoger" entra directo a ese modo (sin
+     alcohol). setMode ya avisa y ofrece quitar alcohol si el pedido
+     traía alguno de otro modo. */
+  document.querySelectorAll("[data-open-recoger]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openMenu();
+      setMode("recoger");
+    });
+  });
   $("menuClose").addEventListener("click", closeMenu);
 
   /* ---- Búsqueda desplegable de platillos ----
@@ -6823,6 +6917,170 @@ grant execute on function public.restablecer_pin_admin(text, text, text)
   cv.addEventListener('pointermove',function(e){moveTo(e.clientX);});
   cv.addEventListener('touchmove',function(e){moveTo(e.touches[0].clientX);e.preventDefault();},{passive:false});
   img1.onload=draw;img2.onload=draw;hud();draw();
+})();
+</script>
+
+<script>
+/* ================================================================
+   FASE 1 · Webpage profesional (v2027-01-01.5)
+   1) Cartelera de eventos: edita SOLO el arreglo EVENTOS_CANTAROS.
+      - fecha: "AAAA-MM-DD" (obligatoria; si ya pasó, se oculta solo)
+      - hora: solo si el flyer la dice; déjala "" si no viene.
+      - titulo, detalle, etiqueta: texto tal cual va en la tarjeta.
+   2) Medición básica sin llaves externas: cada evento va a
+      window.dataLayer y a la consola, y se cuenta localmente en
+      este navegador (localStorage "cantaros_medicion_v1").
+      Para ver los conteos: cantarosMedicion() en la consola.
+   ================================================================ */
+(function(){
+  "use strict";
+
+  var EVENTOS_CANTAROS = [
+    {
+      fecha: "2027-01-02",
+      hora: "",
+      titulo: "Bienvenida al 2027",
+      detalle: "Incomparable Sonora, KD-TES de Linares y 4 Destinos. Ingreso gratis.",
+      etiqueta: "Ingreso gratis"
+    },
+    {
+      fecha: "2027-01-03",
+      hora: "6:00 PM",
+      titulo: "Lupita Flores y José Alfredo “El Yaqui”",
+      detalle: "Lupita Flores “La Flor de Jalisco” y José Alfredo “El Yaqui” en vivo para cerrar el fin.",
+      etiqueta: "Música en vivo · 6:00 PM"
+    }
+    /* Agrega el siguiente evento aquí, con una coma después del anterior. */
+  ];
+
+  /* ---------- Medición básica ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function track(nombre, datos){
+    var ev = {event: nombre, pagina: location.pathname,
+              version: "2027-01-01.5", ts: new Date().toISOString()};
+    if(datos) for(var k in datos) ev[k] = datos[k];
+    window.dataLayer.push(ev);
+    if(window.console && console.info) console.info("[Cántaros medición]", ev);
+    try{
+      var clave = "cantaros_medicion_v1";
+      var conteo = JSON.parse(localStorage.getItem(clave) || "{}");
+      conteo[nombre] = (conteo[nombre] || 0) + 1;
+      conteo._ultimo = ev;
+      localStorage.setItem(clave, JSON.stringify(conteo));
+    }catch(e){ /* modo privado o sin espacio: la medición no rompe la página */ }
+    return ev;
+  }
+  window.cantarosTrack = track;
+  window.cantarosMedicion = function(){
+    try{ return JSON.parse(localStorage.getItem("cantaros_medicion_v1") || "{}"); }
+    catch(e){ return {}; }
+  };
+
+  function texto(el){
+    return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+  document.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ?
+      e.target.closest("[data-track], a[href*='wa.me'], a[href*='google.com/maps'], " +
+                       "[data-open-menu], [data-open-recoger], #tetrisStart, " +
+                       "#confirmOrderBtn, a[href='#reservas']") : null;
+    if(!el) return;
+    var nombre = el.getAttribute("data-track");
+    if(!nombre){
+      var href = el.getAttribute("href") || "";
+      if(el.id === "tetrisStart") nombre = "click_juego";
+      else if(el.id === "confirmOrderBtn") nombre = "click_confirmar_pedido";
+      else if(el.hasAttribute("data-open-recoger")) nombre = "click_para_recoger";
+      else if(el.hasAttribute("data-open-menu")) nombre = "click_menu";
+      else if(href.indexOf("wa.me") >= 0) nombre = "click_whatsapp";
+      else if(href.indexOf("google.com/maps") >= 0) nombre = "click_mapa";
+      else if(href === "#reservas") nombre = "click_reservar";
+      else nombre = "click";
+    }
+    track(nombre, {texto: texto(el), destino: el.getAttribute("href") || ""});
+  }, true);
+
+  var resForm = document.getElementById("resForm");
+  if(resForm) resForm.addEventListener("submit", function(){
+    track("reservacion_enviada", {});
+  });
+
+  var prize = document.getElementById("tetrisPrize");
+  if(prize && window.MutationObserver){
+    new MutationObserver(function(){
+      if(!prize.hidden) track("juego_ganado", {});
+    }).observe(prize, {attributes: true, attributeFilter: ["hidden"]});
+  }
+
+  /* ---------- Cartelera: pasados fuera solos ---------- */
+  function hoyJuarez(){
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone: "America/Ciudad_Juarez",
+        year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+    }catch(e){
+      var d = new Date();
+      return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
+    }
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c];
+    });
+  }
+  function etiquetaDia(fecha, hora){
+    var d = new Date(fecha + "T12:00:00");
+    var txt = new Intl.DateTimeFormat("es-MX",
+      {weekday: "long", day: "numeric", month: "long"}).format(d);
+    txt = txt.replace(/,/g, "").toUpperCase();
+    return hora ? txt + " · " + hora : txt;
+  }
+
+  var hoy = hoyJuarez();
+  var vigentes = EVENTOS_CANTAROS
+    .filter(function(ev){ return ev && ev.fecha && ev.fecha >= hoy; })
+    .sort(function(a, b){ return a.fecha < b.fecha ? -1 : (a.fecha > b.fecha ? 1 : 0); });
+
+  var grid = document.getElementById("eventsGrid");
+  var empty = document.getElementById("eventsEmpty");
+  if(grid){
+    grid.innerHTML = vigentes.map(function(ev){
+      var msg = "Hola, quiero reservar mesa para el evento \"" + ev.titulo +
+                "\" del " + ev.fecha + (ev.hora ? " a las " + ev.hora : "") +
+                " en Cántaros.";
+      return '<article class="event rv in">' +
+        '<div class="day">' + esc(etiquetaDia(ev.fecha, ev.hora)) + "</div>" +
+        "<h3>" + esc(ev.titulo) + "</h3>" +
+        "<p>" + esc(ev.detalle) + "</p>" +
+        (ev.etiqueta ? '<span class="tag">' + esc(ev.etiqueta) + "</span>" : "") +
+        '<div class="event-actions">' +
+          '<button class="btn btn-gold" type="button" data-reservar-evento="' +
+            esc(ev.fecha) + '" data-evento-titulo="' + esc(ev.titulo) +
+            '" data-track="click_reservar_evento">Reservar para este día</button>' +
+          '<a class="btn btn-wa" target="_blank" rel="noopener" data-track="click_whatsapp" href="https://wa.me/526561295849?text=' +
+            encodeURIComponent(msg) + '">WhatsApp</a>' +
+        "</div></article>";
+    }).join("");
+    if(empty) empty.hidden = vigentes.length > 0;
+
+    grid.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ?
+        e.target.closest("[data-reservar-evento]") : null;
+      if(!btn) return;
+      var fecha = document.getElementById("resDate");
+      var notas = document.getElementById("resNotes");
+      if(fecha) fecha.value = btn.getAttribute("data-reservar-evento");
+      if(notas && !notas.value)
+        notas.value = "Evento: " + btn.getAttribute("data-evento-titulo");
+      var sec = document.getElementById("reservas");
+      if(sec) sec.scrollIntoView({behavior: "smooth"});
+      var nombre = document.getElementById("resName");
+      if(nombre) setTimeout(function(){ nombre.focus({preventScroll: true}); }, 650);
+    });
+  }
+
+  track("page_view", {eventos_vigentes: vigentes.length});
 })();
 </script>
 </body>
